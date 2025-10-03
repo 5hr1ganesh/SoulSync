@@ -1,0 +1,36 @@
+import React from 'react';
+
+interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+  label?: string;
+  error?: string;
+  fullWidth?: boolean;
+}
+
+const Input: React.FC<InputProps> = ({
+  label,
+  error,
+  fullWidth = true,
+  className = '',
+  ...props
+}) => {
+  const id = props.id || `input-${Math.random().toString(36).substring(2, 9)}`;
+  const widthClass = fullWidth ? 'w-full' : '';
+  
+  return (
+    <div className={`mb-4 ${widthClass}`}>
+      {label && (
+        <label htmlFor={id} className="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">
+          {label}
+        </label>
+      )}
+      <input
+        id={id}
+        className={`px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 ${error ? 'border-red-500' : 'border-gray-300 dark:border-gray-700'} ${className}`}
+        {...props}
+      />
+      {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
+    </div>
+  );
+};
+
+export default Input;

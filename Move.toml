@@ -1,0 +1,16 @@
+[package]
+name = "SoulSync"
+version = "1.0.0"
+authors = []
+
+[addresses]
+Soul_addr = "0x8308bf0b672923bc8f99fcf5f018002d2bcc72d24eec1326186d4dd109611c6b"
+
+[dev-addresses]
+
+[dependencies.AptosFramework]
+git = "https://github.com/aptos-labs/aptos-framework.git"
+rev = "mainnet"
+subdir = "aptos-framework"
+
+[dev-dependencies]
